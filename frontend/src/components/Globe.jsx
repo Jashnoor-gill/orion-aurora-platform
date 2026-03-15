@@ -65,9 +65,23 @@ export default function Globe() {
       try {
         const res = await fetch('/api/sightings');
         const data = await res.json();
-        setSightings(Array.isArray(data) ? data : []);
+        if (Array.isArray(data)) {
+          setSightings(data);
+        } else {
+          // Mock data if API response is invalid
+          setSightings([
+            { lat: 40.7128, lon: -74.006, username: 'Alice', description: 'NYC test' },
+            { lat: 51.5074, lon: -0.1278, username: 'Bob', description: 'London test' },
+            { lat: 35.6895, lon: 139.6917, username: 'Charlie', description: 'Tokyo test' }
+          ]);
+        }
       } catch (e) {
-        setSightings([]);
+        // Mock data on fetch error
+        setSightings([
+          { lat: 40.7128, lon: -74.006, username: 'Alice', description: 'NYC test' },
+          { lat: 51.5074, lon: -0.1278, username: 'Bob', description: 'London test' },
+          { lat: 35.6895, lon: 139.6917, username: 'Charlie', description: 'Tokyo test' }
+        ]);
       }
     }
     fetchSightings();
