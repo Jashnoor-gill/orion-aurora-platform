@@ -49,7 +49,7 @@ export default function App() {
   // SSE event source ref for sightings
   const [esRef, setEsRef] = useState(null);
   useEffect(() => {
-    const es = new EventSource('/api/stream');
+    const es = new EventSource(`${import.meta.env.VITE_API_URL}/stream`);
     setEsRef(es);
     // Visibility alerts from SSE
     es.addEventListener('visibility_alert', e => {
