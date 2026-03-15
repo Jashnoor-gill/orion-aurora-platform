@@ -42,7 +42,7 @@ export default function App() {
   const [activeSubstorm,    setActiveSubstorm]     = useState(null);
   const [dismissedTs,       setDismissedTs]        = useState(null);
   const [routeGeometry,     setRouteGeometry]      = useState(null);
-  const [activeTab,         setActiveTab]          = useState('data');
+  const [activeTab,         setActiveTab]          = useState('globe');
   const [sightingPos,       setSightingPos]        = useState(null); // right-click position for form
   const [visibilityAlert,   setVisibilityAlert]    = useState(null);
   const mapInstanceRef = useRef(null); // shared map instance ref for sighting pins
