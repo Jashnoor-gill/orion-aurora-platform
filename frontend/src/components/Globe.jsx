@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Viewer, IonImageryProvider, Ion, Entity, Cartesian3, Color, PinBuilder } from 'cesium';
 // Set your Cesium Ion access token here
-Ion.defaultAccessToken = import.meta.env.VITE_CESIUM_ION_TOKEN || 'YOUR_CESIUM_ION_ACCESS_TOKEN';
+Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI5ZWM2MzU1OC1mNDNlLTRhZWMtYThhOS1hNDVhMDY5Zjg0ZWYiLCJpZCI6NDA0MTU3LCJpYXQiOjE3NzM2MTIyMjB9.aq5UPJTbJPZV7ewyuQYrSWtC2whA0Mt2HAPWIfbutUc';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
 
 // Helper to add markers to the globe
