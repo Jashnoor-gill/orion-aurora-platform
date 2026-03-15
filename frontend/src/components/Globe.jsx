@@ -1,7 +1,7 @@
 
 
 import { useEffect, useRef, useState } from 'react';
-import { Viewer, Ion, UrlTemplateImageryProvider, Entity, Cartesian3, Color, PinBuilder } from 'cesium';
+import { Viewer, Ion, IonImageryProvider, Entity, Cartesian3, Color, PinBuilder } from 'cesium';
 // Set your Cesium Ion access token here
 Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI5ZWM2MzU1OC1mNDNlLTRhZWMtYThhOS1hNDVhMDY5Zjg0ZWYiLCJpZCI6NDA0MTU3LCJpYXQiOjE3NzM2MTIyMjB9.aq5UPJTbJPZV7ewyuQYrSWtC2whA0Mt2HAPWIfbutUc'; // still set, but not used for OSM
 import 'cesium/Build/Cesium/Widgets/widgets.css';
@@ -36,10 +36,7 @@ export default function Globe() {
     let v;
     if (globeRef.current && !viewer) {
       v = new Viewer(globeRef.current, {
-        imageryProvider: new UrlTemplateImageryProvider({
-          url: 'https://a.tile.openstreetmap.org/{z}/{x}/{y}.png',
-          credit: '© OpenStreetMap contributors'
-        }),
+        imageryProvider: new IonImageryProvider({ assetId: 2 }),
         baseLayerPicker: false,
         timeline: false,
         animation: false,
