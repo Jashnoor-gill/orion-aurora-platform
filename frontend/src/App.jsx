@@ -53,8 +53,24 @@ export default function App() {
     setEsRef(es);
     // Visibility alerts from SSE
     es.addEventListener('visibility_alert', e => {
-      try { setVisibilityAlert(JSON.parse(e.data)); } catch {}
+      try {
+        if (!e.data) {
+          console.error('SSE visibility_alert event missing data:', e);
+          return;
+        }
+        setVisibilityAlert(JSON.parse(e.data));
+      } catch (err) {
+        console.error('Failed to parse visibility_alert SSE event:', e.data, err);
+      }
     });
+    // General error handler for EventSource
+    es.onerror = (err) => {
+      console.error('EventSource error:', err);
+    };
+    // Log all messages for debugging
+    es.onmessage = (e) => {
+      console.log('SSE message event:', e);
+    };
     return () => es.close();
   }, []);
 
