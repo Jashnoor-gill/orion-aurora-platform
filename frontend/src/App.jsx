@@ -28,7 +28,7 @@ function OfflineBanner() {
 // Simple tab bar for sidebar sections
 const TABS = ['data', 'alerts', 'sightings', 'globe'];
 const TAB_LABELS = { data: 'Live Data', alerts: 'Alerts', sightings: 'Community', globe: 'Globe' };
-import Globe from './components/Globe';
+import SimpleGlobe from './components/SimpleGlobe';
 
 export default function App() {
   const {
@@ -219,7 +219,7 @@ export default function App() {
       {/* ── Map or Globe ────────────────────────────────────────────────── */}
       <main className="map-area" style={{ position: 'relative' }}>
         {activeTab === 'globe' ? (
-          <Globe />
+          <SimpleGlobe markers={sightings} />
         ) : (
           <Suspense fallback={
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', gap: 12 }}>
