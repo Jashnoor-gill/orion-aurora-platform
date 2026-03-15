@@ -1,31 +1,32 @@
 import React, { useEffect, useRef } from 'react';
-import { Viewer, Cartesian3, Color } from 'cesium';
+import { Viewer, Ion, IonImageryProvider, Cartesian3, Color, PinBuilder } from 'cesium';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
 
-// Optionally set your Cesium Ion access token here
-// Ion.defaultAccessToken = 'YOUR_TOKEN_HERE';
+// Set your Cesium Ion access token here
+Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI5ZWM2MzU1OC1mNDNlLTRhZWMtYThhOS1hNDVhMDY5Zjg0ZWYiLCJpZCI6NDA0MTU3LCJpYXQiOjE3NzM2MTIyMjB9.aq5UPJTbJPZV7ewyuQYrSWtC2whA0Mt2HAPWIfbutUc';
 
-export default function CesiumGlobe({ markers = [], overlays = [] }) {
+export default function CesiumGlobe({ markers = [] }) {
   const containerRef = useRef();
   const viewerRef = useRef();
 
   useEffect(() => {
     if (!containerRef.current) return;
     if (viewerRef.current) return;
+    // Cesium expects a global CESIUM_BASE_URL for static assets
     window.CESIUM_BASE_URL = '/cesium';
-    viewerRef.current = new Viewer(containerRef.current, {
+    const viewer = new Viewer(containerRef.current, {
+      imageryProvider: new IonImageryProvider({ assetId: 2 }),
+      baseLayerPicker: false,
       timeline: false,
       animation: false,
-      baseLayerPicker: true,
-      geocoder: true,
-      homeButton: true,
-      sceneModePicker: true,
-      navigationHelpButton: true,
+      geocoder: false,
+      homeButton: false,
+      sceneModePicker: false,
+      navigationHelpButton: false,
       infoBox: false,
-      selectionIndicator: false,
-      fullscreenButton: true,
+      fullscreenButton: false,
     });
-    // TODO: Add markers and overlays here
+    viewerRef.current = viewer;
     return () => {
       if (viewerRef.current) {
         viewerRef.current.destroy();
@@ -34,29 +35,30 @@ export default function CesiumGlobe({ markers = [], overlays = [] }) {
     };
   }, []);
 
+  // Add effect for updating markers (sightings)
   useEffect(() => {
     if (!viewerRef.current) return;
     const viewer = viewerRef.current;
     // Remove old marker entities
-    const oldEntities = viewer.entities.values.filter(e => e._isSighting);
-    oldEntities.forEach(e => viewer.entities.remove(e));
+    viewer.entities.removeAll();
     // Add new markers
     markers.forEach(s => {
-      viewer.entities.add({
-        position: Cartesian3.fromDegrees(s.lon, s.lat),
-        point: {
-          pixelSize: 10,
-          color: Color.CYAN.withAlpha(0.85),
-          outlineColor: Color.WHITE,
-          outlineWidth: 1.5,
-        },
-        description: s.description || '',
-        _isSighting: true,
-      });
+      if (typeof s.lat === 'number' && typeof s.lon === 'number') {
+        viewer.entities.add({
+          position: Cartesian3.fromDegrees(s.lon, s.lat),
+          billboard: {
+            image: new PinBuilder().fromColor(Color.AQUA, 48).toDataURL(),
+            verticalOrigin: 1,
+            scale: 0.7,
+          },
+          description: s.description || '',
+          name: s.username || 'Sighting',
+        });
+      }
     });
   }, [markers]);
 
   return (
-    <div ref={containerRef} style={{ width: '100%', height: '100%', position: 'absolute', inset: 0 }} />
+    <div ref={containerRef} style={{ width: '100%', height: '100%', minHeight: 400 }} />
   );
 }
