@@ -219,7 +219,7 @@ export default function App() {
       {/* ── Map or Globe ────────────────────────────────────────────────── */}
       <main className="map-area" style={{ position: 'relative' }}>
         {activeTab === 'globe' ? (
-          <SimpleGlobe markers={sightings} />
+          <SimpleGlobe markers={sightings} ovation={ovation} showTerminator={true} />
         ) : (
           <Suspense fallback={
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', gap: 12 }}>
