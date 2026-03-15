@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Viewer, Ion, IonImageryProvider, Cartesian3, Color, PinBuilder } from 'cesium';
+import { Viewer, Ion, UrlTemplateImageryProvider, Cartesian3, Color, PinBuilder } from 'cesium';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
 
 // Set your Cesium Ion access token here
@@ -15,7 +15,10 @@ export default function CesiumGlobe({ markers = [] }) {
     // Cesium expects a global CESIUM_BASE_URL for static assets
     window.CESIUM_BASE_URL = '/cesium';
     const viewer = new Viewer(containerRef.current, {
-      imageryProvider: new IonImageryProvider({ assetId: 2 }),
+      imageryProvider: new UrlTemplateImageryProvider({
+        url: 'https://a.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        credit: '© OpenStreetMap contributors'
+      }),
       baseLayerPicker: false,
       timeline: false,
       animation: false,
