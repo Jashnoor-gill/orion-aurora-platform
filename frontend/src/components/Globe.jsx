@@ -1,9 +1,7 @@
-import { useEffect, useRef } from 'react';
-import Cesium from 'cesium/Cesium';
-import 'cesium/Widgets/widgets.css';
 
-// Cesium static assets path (adjust if needed)
-window.CESIUM_BASE_URL = '/cesium';
+import { useEffect, useRef } from 'react';
+import { Viewer, IonImageryProvider } from 'cesium';
+import 'cesium/Build/Cesium/Widgets/widgets.css';
 
 export default function Globe() {
   const globeRef = useRef(null);
@@ -11,8 +9,8 @@ export default function Globe() {
   useEffect(() => {
     let viewer;
     if (globeRef.current) {
-      viewer = new Cesium.Viewer(globeRef.current, {
-        imageryProvider: new Cesium.IonImageryProvider({ assetId: 2 }),
+      viewer = new Viewer(globeRef.current, {
+        imageryProvider: new IonImageryProvider({ assetId: 2 }),
         baseLayerPicker: false,
         timeline: false,
         animation: false,
