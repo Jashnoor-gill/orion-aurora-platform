@@ -159,8 +159,8 @@ export function useSightings(eventSource) {
 
   useEffect(() => {
     axios.get('/api/sightings?limit=100')
-      .then(r => setSightings(r.data.sightings))
-      .catch(() => {});
+      .then(r => setSightings(Array.isArray(r.data.sightings) ? r.data.sightings : []))
+      .catch(() => setSightings([]));
   }, []);
 
   // Add new sightings from SSE stream
