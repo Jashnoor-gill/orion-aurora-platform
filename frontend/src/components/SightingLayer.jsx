@@ -159,8 +159,20 @@ export function useSightings(eventSource) {
 
   useEffect(() => {
     axios.get('/api/sightings?limit=100')
-      .then(r => setSightings(r.data.sightings))
-      .catch(() => {});
+      .then(r => {
+        console.log('Fetched /api/sightings:', r.data);
+        // Defensive: ensure r.data.sightings is an array
+        if (Array.isArray(r.data.sightings)) {
+          setSightings(r.data.sightings);
+        } else {
+          console.error('Expected sightings array, got:', r.data.sightings);
+          setSightings([]);
+        }
+      })
+      .catch((e) => {
+        console.error('Failed to fetch /api/sightings:', e);
+        setSightings([]);
+      });
   }, []);
 
   // Add new sightings from SSE stream
@@ -179,7 +191,8 @@ export function useSightings(eventSource) {
     return () => eventSource.removeEventListener('new_sighting', handler);
   }, [eventSource]);
 
-  const addSighting = (s) => setSightings(prev => [...prev.slice(-499), s]);
+  const addSighting = (s) => setSightings(prev => Array.isArray(prev) ? [...prev.slice(-499), s] : [s]);
 
-  return { sightings, addSighting };
+  // Defensive: always return an array for sightings
+  return { sightings: Array.isArray(sightings) ? sightings : [], addSighting };
 }
