@@ -26,8 +26,9 @@ function OfflineBanner() {
 }
 
 // Simple tab bar for sidebar sections
-const TABS = ['data', 'alerts', 'sightings'];
-const TAB_LABELS = { data: 'Live Data', alerts: 'Alerts', sightings: 'Community' };
+const TABS = ['data', 'alerts', 'sightings', 'globe'];
+const TAB_LABELS = { data: 'Live Data', alerts: 'Alerts', sightings: 'Community', globe: 'Globe' };
+import Globe from './components/Globe';
 
 export default function App() {
   const {
@@ -215,33 +216,39 @@ export default function App() {
         )}
       </aside>
 
-      {/* ── Map ─────────────────────────────────────────────────────────── */}
-      <main className="map-area">
-        <Suspense fallback={
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', gap: 12 }}>
-            <div className="spinner" />
-            <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)', fontSize: 12 }}>Loading map…</span>
-          </div>
-        }>
-          <AuroraMap
-            ovation={ovation}
-            position={position}
-            onMapClick={setPosition}
-            onRightClick={setSightingPos}
-            routeGeometry={routeGeometry}
-            mapRef={mapInstanceRef}
-          />
-        </Suspense>
+      {/* ── Map or Globe ────────────────────────────────────────────────── */}
+      <main className="map-area" style={{ position: 'relative' }}>
+        {activeTab === 'globe' ? (
+          <Globe />
+        ) : (
+          <Suspense fallback={
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', gap: 12 }}>
+              <div className="spinner" />
+              <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)', fontSize: 12 }}>Loading map…</span>
+            </div>
+          }>
+            <AuroraMap
+              ovation={ovation}
+              position={position}
+              onMapClick={setPosition}
+              onRightClick={setSightingPos}
+              routeGeometry={routeGeometry}
+              mapRef={mapInstanceRef}
+            />
+          </Suspense>
+        )}
 
-        {/* Right-click hint */}
-        <div style={{
-          position: 'absolute', bottom: 52, left: 16, zIndex: 500, pointerEvents: 'none',
-          background: 'rgba(5,8,16,0.75)', border: '1px solid rgba(255,255,255,0.08)',
-          borderRadius: 5, padding: '3px 10px',
-          fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--text-dim)',
-        }}>
-          Left-click: set location · Right-click: report sighting
-        </div>
+        {/* Right-click hint (hide on globe tab) */}
+        {activeTab !== 'globe' && (
+          <div style={{
+            position: 'absolute', bottom: 52, left: 16, zIndex: 500, pointerEvents: 'none',
+            background: 'rgba(5,8,16,0.75)', border: '1px solid rgba(255,255,255,0.08)',
+            borderRadius: 5, padding: '3px 10px',
+            fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--text-dim)',
+          }}>
+            Left-click: set location · Right-click: report sighting
+          </div>
+        )}
       </main>
     </div>
   );
