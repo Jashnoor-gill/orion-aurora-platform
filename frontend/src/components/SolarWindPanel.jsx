@@ -56,7 +56,7 @@ function KpBadge({ kp }) {
 }
 
 function KpHistory({ history }) {
-  if (!history || history.length === 0) return null;
+  if (!Array.isArray(history) || history.length === 0) return null;
   const max = 9;
   return (
     <div style={{ display: 'flex', gap: 3, alignItems: 'flex-end', height: 28, marginTop: 10 }}>

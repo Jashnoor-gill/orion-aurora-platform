@@ -110,7 +110,7 @@ export default function App() {
               {loading ? 'LOADING' : isStale ? 'STALE' : 'LIVE'}
             </span>
           </div>
-          {sightings.length > 0 && (
+          {Array.isArray(sightings) && sightings.length > 0 && (
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--aurora-teal)' }}
               title="Community sightings on map">
               {sightings.length} sightings
@@ -167,7 +167,7 @@ export default function App() {
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-dim)', marginBottom: 10 }}>
               Right-click anywhere on the map to report a sighting. Pins appear live for all users.
             </div>
-            {sightings.length === 0 ? (
+            {Array.isArray(sightings) && sightings.length === 0 ? (
               <div style={{ fontSize: 11, color: 'var(--text-dim)' }}>No sightings yet.</div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>

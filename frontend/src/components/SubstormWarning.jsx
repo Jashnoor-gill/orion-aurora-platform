@@ -65,7 +65,7 @@ function NoaaAlert({ alert }) {
 }
 
 export default function SubstormWarning({ substormAlert, noaaAlerts, onDismissSubstorm }) {
-  const hasAlerts = noaaAlerts && noaaAlerts.length > 0;
+  const hasAlerts = Array.isArray(noaaAlerts) && noaaAlerts.length > 0;
 
   return (
     <div className="panel">

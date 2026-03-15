@@ -110,13 +110,13 @@ export default function AlertSettings({ position, currentScore, visibilityAlert,
       </div>
 
       {/* Saved locations */}
-      {locations.length === 0 ? (
+      {Array.isArray(locations) && locations.length === 0 ? (
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-dim)' }}>
           No saved locations. Add one above.
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          {locations.map(loc => (
+          {Array.isArray(locations) && locations.map(loc => (
             <div key={loc.id} style={{ background: 'var(--bg-panel)', borderRadius: 6, padding: '8px 10px',
               border: loc.lastScore >= loc.threshold ? '1px solid rgba(0,230,118,0.3)' : '1px solid var(--border)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 4 }}>

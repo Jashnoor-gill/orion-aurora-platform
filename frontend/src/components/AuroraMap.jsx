@@ -49,7 +49,7 @@ function gridSample(grid, lonIdx, latIdx) {
 }
 
 export function rasterizeOvation(points) {
-  if (!points || points.length === 0) return null;
+  if (!Array.isArray(points) || points.length === 0) return null;
   const offscreen = document.createElement('canvas');
   offscreen.width  = RASTER_W;
   offscreen.height = RASTER_H;
@@ -145,7 +145,7 @@ export default function AuroraMap({ ovation, position, onMapClick, onRightClick,
 
   // OVATION imageOverlay — rasterize then swap URL (no flicker)
   useEffect(() => {
-    if (!mapInst.current || !ovation?.points?.length) return;
+    if (!mapInst.current || !Array.isArray(ovation?.points) || ovation.points.length === 0) return;
     const map = mapInst.current;
     const points = ovation.points;
     const tid = setTimeout(() => {
