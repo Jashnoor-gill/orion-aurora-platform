@@ -1,15 +1,39 @@
 
-import { useEffect, useRef } from 'react';
-import { Viewer, IonImageryProvider } from 'cesium';
+
+import { useEffect, useRef, useState } from 'react';
+import { Viewer, IonImageryProvider, Entity, Cartesian3, Color, PinBuilder } from 'cesium';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
+
+// Helper to add markers to the globe
+function addMarkers(viewer, sightings) {
+  // Remove previous markers
+  viewer.entities.removeAll();
+  if (!Array.isArray(sightings)) return;
+  sightings.forEach(s => {
+    if (typeof s.lat === 'number' && typeof s.lon === 'number') {
+      viewer.entities.add({
+        position: Cartesian3.fromDegrees(s.lon, s.lat),
+        billboard: {
+          image: new PinBuilder().fromColor(Color.AQUA, 48).toDataURL(),
+          verticalOrigin: 1,
+          scale: 0.7,
+        },
+        description: s.description || '',
+        name: s.username || 'Sighting',
+      });
+    }
+  });
+}
 
 export default function Globe() {
   const globeRef = useRef(null);
+  const [viewer, setViewer] = useState(null);
+  const [sightings, setSightings] = useState([]);
 
   useEffect(() => {
-    let viewer;
-    if (globeRef.current) {
-      viewer = new Viewer(globeRef.current, {
+    let v;
+    if (globeRef.current && !viewer) {
+      v = new Viewer(globeRef.current, {
         imageryProvider: new IonImageryProvider({ assetId: 2 }),
         baseLayerPicker: false,
         timeline: false,
@@ -21,11 +45,35 @@ export default function Globe() {
         infoBox: false,
         fullscreenButton: false,
       });
+      setViewer(v);
     }
     return () => {
+      if (v) v.destroy();
       if (viewer) viewer.destroy();
     };
+    // eslint-disable-next-line
   }, []);
+
+  // Fetch sightings from API
+  useEffect(() => {
+    async function fetchSightings() {
+      try {
+        const res = await fetch('/api/sightings');
+        const data = await res.json();
+        setSightings(Array.isArray(data) ? data : []);
+      } catch (e) {
+        setSightings([]);
+      }
+    }
+    fetchSightings();
+  }, []);
+
+  // Add markers when viewer or sightings change
+  useEffect(() => {
+    if (viewer && sightings) {
+      addMarkers(viewer, sightings);
+    }
+  }, [viewer, sightings]);
 
   return (
     <div ref={globeRef} style={{ width: '100%', height: '100%', minHeight: 400 }} />
