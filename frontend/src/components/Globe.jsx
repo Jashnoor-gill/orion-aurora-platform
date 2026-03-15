@@ -1,7 +1,9 @@
 
 
 import { useEffect, useRef, useState } from 'react';
-import { Viewer, IonImageryProvider, Entity, Cartesian3, Color, PinBuilder } from 'cesium';
+import { Viewer, IonImageryProvider, Ion, Entity, Cartesian3, Color, PinBuilder } from 'cesium';
+// Set your Cesium Ion access token here
+Ion.defaultAccessToken = import.meta.env.VITE_CESIUM_ION_TOKEN || 'YOUR_CESIUM_ION_ACCESS_TOKEN';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
 
 // Helper to add markers to the globe
