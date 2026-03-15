@@ -52,6 +52,11 @@ app.use('/api/visibility',   visibilityRoutes);
 app.use('/api/routing',      routingRoutes);
 app.use('/api/alerts',       alertRoutes);
 app.use('/api/sightings',    sightingsRoutes);
+
+// Root route for friendly message
+app.get('/', (_req, res) => {
+  res.send('Orion Aurora Platform API is running.');
+});
 app.get('/health', (_req, res) => res.json({ status: 'ok', uptime: process.uptime() }));
 
 // ── Polling schedule ──────────────────────────────────────────────────────────
