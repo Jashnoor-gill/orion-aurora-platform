@@ -1,3 +1,6 @@
+> **Note on history.** This project was developed locally by the Orion Astrathon team, including Jashnoor Singh, and
+> then committed to GitHub in a single upload. The commit history therefore does not reflect who wrote which part.
+
 # ✦ Orion Aurora Platform
 
 > Hyper-local aurora forecasting & astrophotographer intelligence platform  
